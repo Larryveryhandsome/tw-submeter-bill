@@ -1,0 +1,39 @@
+/* 門面 2026-12：淺色、圓潤、第一屏就能用。只改外觀，不動功能；深色模式與列印照舊 */
+:root{--sk-a:#0f7466;--sk-b:#e3f5f0;--sk-r:20px}
+body{line-height:1.6;-webkit-font-smoothing:antialiased}
+@media screen{
+  :root{--bg:#f5f6f9;--card:#fff;--line:#e3e6ec;--primary:var(--sk-a);--accent:var(--sk-a);--main:var(--sk-a)}
+  body{background:var(--bg)}
+  body>header.top,main>.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;width:auto;max-width:1080px;margin:18px auto 20px;padding:26px 210px 26px 32px;min-height:172px;border:0;border-radius:28px;background:linear-gradient(120deg,#fff,var(--sk-b) 72%);box-shadow:0 1px 2px rgba(20,30,60,.05),0 14px 34px rgba(20,30,60,.07)}
+  body>header.top::after,main>.hero::after{content:"";position:absolute;right:18px;top:50%;width:178px;height:178px;transform:translateY(-50%);background:url(../docs/icon.webp) center/contain no-repeat;pointer-events:none}
+  body>header.top>div:first-child,main>.hero>div{flex:1 1 260px;min-width:0}
+  body>header.top h1,main>.hero h1{margin:0 0 4px;font-size:clamp(26px,3.6vw,38px);line-height:1.25;font-weight:700;letter-spacing:.01em}
+  main{max-width:1080px;margin-inline:auto}
+  .card{border:0!important;border-radius:var(--sk-r)!important;padding:20px 22px!important;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.05)}
+  .card h2{font-size:19px;font-weight:700}
+  button,.button-like,.btn,label.file,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){min-height:42px;border-radius:12px}
+  button,.button-like,.btn,label.file{border-radius:21px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s,background .15s}
+  button:hover:not(:disabled),.button-like:hover,.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 14px rgba(20,30,60,.12)}
+  button.primary,.btn:not(.ghost):not(.small){background:var(--sk-a)!important;border-color:var(--sk-a)!important;color:#fff!important;font-weight:600}
+  .tries{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;color:var(--muted)}.tries[hidden]{display:none}
+  .search{background:var(--card);border-radius:var(--sk-r);padding:20px 22px;box-shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.05)}.search .bar input{min-height:54px}.search .bar button{min-height:54px;border-radius:27px;padding:0 28px}
+  .steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 16px;padding:0}.steps li{counter-increment:s;background:var(--card);border-radius:var(--sk-r);padding:18px 20px;box-shadow:0 1px 2px rgba(20,30,60,.05)}
+  .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;margin-bottom:8px;border-radius:50%;background:var(--sk-b);color:var(--sk-a);font-weight:700}.steps b{display:block;font-size:18px}.steps span{color:var(--muted);font-size:15px}
+  .drop{padding:56px 16px!important;border-radius:16px!important}
+  :focus-visible{outline:3px solid color-mix(in srgb,var(--sk-a) 45%,transparent);outline-offset:2px}
+  table{border-radius:14px}
+}
+@media screen and (max-width:640px){
+  body>header.top,main>.hero{margin:10px 12px 14px;padding:20px 104px 20px 20px;min-height:0;border-radius:22px}
+  main>.hero{margin-inline:0}
+  body>header.top::after,main>.hero::after{width:92px;height:92px;right:8px;top:14px;transform:none}
+  body>header.top .actions{flex-basis:100%;margin-right:-84px}
+  .card{padding:16px!important}
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--bg:#12141a;--card:#1c1f27;--line:#323743;--sk-b:#22304c}
+  :root:not([data-theme=light]) body>header.top,:root:not([data-theme=light]) main>.hero{background:linear-gradient(120deg,var(--card),var(--sk-b))}
+}
+:root[data-theme=dark]{--bg:#12141a;--card:#1c1f27;--line:#323743;--sk-b:#22304c}
+:root[data-theme=dark] body>header.top{background:linear-gradient(120deg,var(--card),var(--sk-b))}
+@media (prefers-reduced-motion:reduce){button,.btn{transition:none!important}}
